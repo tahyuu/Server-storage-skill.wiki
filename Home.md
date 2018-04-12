@@ -14,3 +14,5 @@ git clone http://git@sacvl112.sac.flextronics.com:7990/scm/uts/uts-rel.git /u2/u
 git submodule init
 git submodule update
 ```
+### How to change color for NTV
+update file in /srv/www/cgi-bin/web_icmd/web_icmd.cfg
