@@ -10,5 +10,7 @@ http://git@sacvl112.sac.flextronics.com:7990/scm/ugr/generic-server.git
 ```
 ### where is the UTS-Core code
 ```
-http://git@sacvl112.sac.flextronics.com:7990/scm/uts/uts-rel.git
+git clone http://git@sacvl112.sac.flextronics.com:7990/scm/uts/uts-rel.git /u2/utssrc
+git submodule init
+git submodule update
 ```
