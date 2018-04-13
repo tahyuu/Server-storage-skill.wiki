@@ -29,3 +29,6 @@ git submodule update
 ```
 ### How to change color for NTV
 update file in /srv/www/cgi-bin/web_icmd/web_icmd.cfg
+
+### How to create boot os.
+please remember that disable the selinux
