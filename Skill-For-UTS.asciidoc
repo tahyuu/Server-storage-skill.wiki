@@ -1,1 +1,4 @@
-skill for UTS
+How to start test in PTY-BASH>
+```
+uts_i1_stat_test
+```
