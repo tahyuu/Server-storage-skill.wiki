@@ -17,20 +17,20 @@ shwo_fullconf -V partno=MP=-00031671-000
 ```
 
 ## 4, How to create the pkg auto install.
-if you need to change it, then simply do your changes in make-1.0
-and at the end execute make-pkg script 
-if you need to create a new one then copy one package as template
-only the make-* directory
-install.sh make-pkg are required files
-install.sh will install it on the UUT
-make-pkg creates the tar archive
-the packages are referenced in a .ful file
-where you can specify the version and where the package is placed
-then at the end you need to load it in the dialogue file
-so /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/custom/data/pkg/mprime.ful describes which mprime package is needed
-this will load the mprime-28.9.tgz file from data/pkg/mprime/28.9/mprime-28.9.tgz
-data/pkg/<l_pkg_name>/<l_pkg_build>/<l_pkg>
-and in /generic/dia/mem/mprime_tst.lib
-this code will load and install it
-generic/dia/lib/mprime.lib
-this gets the variables from the fullconf file mprime.ful
+if you need to change it, then simply do your changes in make-1.0<br/>
+and at the end execute make-pkg script <br/>
+if you need to create a new one then copy one package as template<br/>
+only the make-* directory<br/>
+install.sh make-pkg are required files<br/>
+install.sh will install it on the UUT<br/>
+make-pkg creates the tar archive<br/>
+the packages are referenced in a .ful file<br/>
+where you can specify the version and where the package is placed<br/>
+then at the end you need to load it in the dialogue file<br/>
+so /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/custom/data/pkg/mprime.ful describes which mprime package is needed<br/>
+this will load the mprime-28.9.tgz file from data/pkg/mprime/28.9/mprime-28.9.tgz<br/>
+data/pkg/<l_pkg_name>/<l_pkg_build>/<l_pkg><br/>
+and in /generic/dia/mem/mprime_tst.lib<br/>
+this code will load and install it<br/>
+generic/dia/lib/mprime.lib<br/>
+this gets the variables from the fullconf file mprime.ful<br/>
