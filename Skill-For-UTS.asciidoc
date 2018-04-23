@@ -34,3 +34,8 @@ and in /generic/dia/mem/mprime_tst.lib<br/>
 this code will load and install it<br/>
 generic/dia/lib/mprime.lib<br/>
 this gets the variables from the fullconf file mprime.ful<br/>
+
+### 3,How to debug uts_send_result
+```
+bash -x uts_send_result -S PASS
+```
