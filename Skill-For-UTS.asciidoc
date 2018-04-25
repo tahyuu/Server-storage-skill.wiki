@@ -39,3 +39,7 @@ this gets the variables from the fullconf file mprime.ful<br/>
 ```
 bash -x uts_send_result -S PASS
 ```
+
+get components from log
+log2cfg $DEBUG -1 ddcr.log -L log_parse_rules.ful -f fullconf -c ex.....
+......
