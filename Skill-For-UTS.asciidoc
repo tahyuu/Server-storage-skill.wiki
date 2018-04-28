@@ -51,9 +51,67 @@ bash -x uts_send_result -S PASS
 export CREATE_UTSERCONF = FULLCONF
 export UTS_ERP =LOCAL
 ```
+
 ## 6,SVN_UPDATE_UTS tool usage
 . How to update the PDF file for NTV interface prump show.
 ```
 SVN_UPDATE_UTS --help
 SVN_UPDATE_UTS -f xxxxx.pdf -W
+```
+. How to sys the uts files between different release
+.. sys configed in $UTS/adm/UPDDATE.ful
+.. use below command to sys folders
+```
+SVN_UPDATE_UTS -M -all
+```
+.. because "DOUMEN UTS " set the root is in custom, so we need to set the temp UTSREL. follow below step.
+... cd to svn sys folder.
+... create temp UTSREL
+```
+cd $UTS/family/CANNONBALL/testrel/CANNONBALL_L1/build
+UTSREL=/uts/u2/utssrc/family/HELSINKI/testrel/HELSINKI_D1/build SVN_UPDATE_UTS -M -all
+```
+```
+dmnux112_utssrc:0:testrel/CANNONBALL_L1/build> UTSREL=/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build SVN_UPDATE_UTS -M -all
+svn: E155007: '/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build' is not a working copy
+svn: warning: W155007: '/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build' is not a working copy
+
+#I>-----------------------------------------------------------------------------
+#I> Updating information:
+#I>-----------------------------------------------------------------------------
+#I> Repository:  <>
+#I> UTS_RELEASE: </uts/u2/utssrc/family>
+#I> SRC_UTS_REL: <CANNONBALL/testrel/CANNONBALL_L1/build>
+#I> SUBDIR:      <>
+#I> File(s):     <all files>
+#I>-----------------------------------------------------------------------------
+
+#I>-----------------------------------------------------------------------------
+#I> Updating Map
+#I>-----------------------------------------------------------------------------
+L-Rel: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build@dmnux112
+   |
+   x---> M-Rel: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build@dmnux112
+
+#I> Should this update be performed [y/n] ? y
+
+#I>-----------------------------------------------------------------------------
+#I> Following file(s) will be updated on remote hosts
+#I>-----------------------------------------------------------------------------
+#I> <all files>
+#I>-----------------------------------------------------------------------------
+
+#I>-----------------------------------------------------------------------------
+#I> M-UPDATE     [Mon 02.04.2018 15:59:52]
+#I>-----------------------------------------------------------------------------
+#I> Source:      /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build@dmnux112
+#I> Destination: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build@dmnux112
+#I>-----------------------------------------------------------------------------
+#I> Please wait...
+
+#I>-----------------------------------------------------------------------------
+#I> Done! [Mon 02.04.2018 15:59:52]
+#I>-----------------------------------------------------------------------------
+dmnux112_utssrc:0:testrel/CANNONBALL_L1/build>
+
 ```
