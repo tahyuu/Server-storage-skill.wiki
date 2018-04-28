@@ -51,4 +51,9 @@ bash -x uts_send_result -S PASS
 export CREATE_UTSERCONF = FULLCONF
 export UTS_ERP =LOCAL
 ```
-
+## 6,SVN_UPDATE_UTS tool usage
+. How to update the PDF file for NTV interface prump show.
+```
+SVN_UPDATE_UTS --help
+SVN_UPDATE_UTS -f xxxxx.pdf -W
+```
