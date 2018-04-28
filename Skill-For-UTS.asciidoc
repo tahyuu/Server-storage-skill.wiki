@@ -1,12 +1,6 @@
-## 1,How to start test in PTY-BASH>
+## 1,How to start test in test bay
 ```
 uts_i1_stat_test
-```
-
-## 2, How to disable the flexflow in PTY-BASH>
-```
-export CREATE_UTSERCONF = FULLCONF
-export UTS_ERP =LOCAL
 ```
 
 ## 3, How to debug the part fullconf [in interpser test when we set the grparm interposer_partno but we can't access the interposer_partno in gaprm. ] below is the step to debug it.
@@ -51,5 +45,10 @@ MEM-BASH>
 . How to debug uts_send_result
 ```
 bash -x uts_send_result -S PASS
+```
+. How to disable the flexflow in test bay
+```
+export CREATE_UTSERCONF = FULLCONF
+export UTS_ERP =LOCAL
 ```
 
