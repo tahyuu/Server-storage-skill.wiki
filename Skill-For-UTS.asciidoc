@@ -3,6 +3,10 @@
 uts_i1_stat_test
 ```
 
+## 2，How to change the ntv color
+update file in /srv/www/cgi-bin/web_icmd/web_icmd.cfg
+
+
 ## 3, How to debug the part fullconf [in interpser test when we set the grparm interposer_partno but we can't access the interposer_partno in gaprm. ] below is the step to debug it.
 ```
 gparm interposer_partno
