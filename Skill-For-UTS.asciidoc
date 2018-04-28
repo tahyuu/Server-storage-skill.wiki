@@ -17,29 +17,39 @@ shwo_fullconf -V partno=MP=-00031671-000
 ```
 
 ## 4, How to create the pkg auto install.
-if you need to change it, then simply do your changes in make-1.0
-and at the end execute make-pkg script <br>
-if you need to create a new one then copy one package as template<br/>
-only the make-* directory<br/>
-install.sh make-pkg are required files</br>
-install.sh will install it on the UUT<br/>
-make-pkg creates the tar archive<br/>
-the packages are referenced in a .ful file<br/>
-where you can specify the version and where the package is placed<br/>
-then at the end you need to load it in the dialogue file<br/>
-so /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/custom/data/pkg/mprime.ful describes which mprime package is needed<br/>
-this will load the mprime-28.9.tgz file from data/pkg/mprime/28.9/mprime-28.9.tgz<br/>
-data/pkg/<l_pkg_name>/<l_pkg_build>/<l_pkg><br/>
-and in /generic/dia/mem/mprime_tst.lib<br/>
-this code will load and install it<br/>
-generic/dia/lib/mprime.lib<br/>
-this gets the variables from the fullconf file mprime.ful<br/>
+. if you need to change it, then simply do your changes in make-1.0
+. and at the end execute make-pkg script <br>
+. if you need to create a new one then copy one package as template<br/>
+. only the make-* directory<br/>
+. install.sh make-pkg are required files</br>
+. install.sh will install it on the UUT<br/>
+. make-pkg creates the tar archive<br/>
+. the packages are referenced in a .ful file<br/>
+. where you can specify the version and where the package is placed<br/>
+. then at the end you need to load it in the dialogue file<br/>
+. so /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/custom/data/pkg/mprime.ful describes which mprime package is . needed<br/>
+. this will load the mprime-28.9.tgz file from data/pkg/mprime/28.9/mprime-28.9.tgz<br/>
+. data/pkg/<l_pkg_name>/<l_pkg_build>/<l_pkg><br/>
+. and in /generic/dia/mem/mprime_tst.lib<br/>
+. this code will load and install it<br/>
+. generic/dia/lib/mprime.lib<br/>
+. this gets the variables from the fullconf file mprime.ful<br/>
 
-### 3,How to debug uts_send_result
+. get components from log
+. log2cfg $DEBUG -1 ddcr.log -L log_parse_rules.ful -f fullconf -c ex.....
+
+
+## 5, Flexflow in UTS.
+
+. check the flexflow data in ntv.html
+. in test bay you can check flexflow with below command.
+```
+MEM-BASH> show_cfg -f dut.cfg  # to check which sn you tested
+MEM-BASH> FF-getData -s <SN>  # to excuted the SN.
+MEM-BASH> 
+```
+. How to debug uts_send_result
 ```
 bash -x uts_send_result -S PASS
 ```
 
-get components from log
-log2cfg $DEBUG -1 ddcr.log -L log_parse_rules.ful -f fullconf -c ex.....
-......
