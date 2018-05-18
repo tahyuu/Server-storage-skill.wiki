@@ -13,6 +13,12 @@ gparm interposer_partno
 export SELECTOR = X
 shwo_fullconf -V partno=MP=-00031671-000
 ```
+## 3, How to create own reporitory
+```
+git clone --recursive http://shdyotan@sacvl112.sac.flextronics.com:7990/scm/uc/cannonball.git CANNONBALL_shdyotan
+
+```
+
 
 ## 4, How to create the pkg auto install.
 . if you need to change it, then simply do your changes in make-1.0
