@@ -2,6 +2,11 @@
 ```
 uts_i1_stat_test
 ```
+## 2, How to run CMD block in test bay.
+```
+uts_execute_task -H
+uts_execute_task -l labelxxxxxxx
+```
 
 ## 2，How to change the ntv color
 update file in /srv/www/cgi-bin/web_icmd/web_icmd.cfg
