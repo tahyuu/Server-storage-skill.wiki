@@ -130,3 +130,13 @@ L-Rel: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build@dmnux112
 dmnux112_utssrc:0:testrel/CANNONBALL_L1/build>
 
 ```
+
+
+```
+After Create New release we need do below step.
+
+ln -s /u2/utssrc/db/konf.DB /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_dmnlmwan/build/db/konf.DB
+cp ../../../CANNONBALL_L1/custom/adm/uts.key .
+cp ../../../CANNONBALL_L1/custom/adm/.uts.key .
+
+```
