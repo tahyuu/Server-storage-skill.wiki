@@ -84,7 +84,7 @@ SVN_UPDATE_UTS -M -all
 ... create temp UTSREL
 ```
 cd $UTS/family/CANNONBALL/testrel/CANNONBALL_L1/build
-UTSREL=/uts/u2/utssrc/family/HELSINKI/testrel/HELSINKI_D1/build SVN_UPDATE_UTS -M -all
+UTSREL=/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build SVN_UPDATE_UTS -M -all
 ```
 ```
 dmnux112_utssrc:0:testrel/CANNONBALL_L1/build> UTSREL=/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L1/build SVN_UPDATE_UTS -M -all
