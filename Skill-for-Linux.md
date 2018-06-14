@@ -37,3 +37,10 @@ chmod +x test.sh为test.sh增加执行权限。这里我们弄了两条命令，
 再思考一下
 为何2>&1要写在command>1的后面，直接用2可以么。比如ls 2>a。其实这种用法也是可以的，ls命令列出当前的目录，用stdout（1）表示，由于这个时候没有stderr(2)，这个时候执行ls 2>a也会正常产生一个a的文件，但是a的文件中是空的，因为这时候执行ls并没有产生stderr(2)。
 ```
+
+```
+查看linux版本的三种常用方法
+lsb_release -a
+cat /etc/redhat-release
+uname -r
+```
