@@ -140,3 +140,32 @@ cp ../../../CANNONBALL_L1/custom/adm/uts.key .
 cp ../../../CANNONBALL_L1/custom/adm/.uts.key .
 
 ```
+
+```
+dmnux112_utssrc:0:CANNONBALL/testrel/CANNONBALL_shdyotan> xfind -L "FF_SELECTOR"
+/u2/utssrc/bin/uti/uts_ff_config:9:##change the FF_SELECTOR to $TESTTYPE.$TESTUSER
+/u2/utssrc/bin/uti/uts_ff_config:12:#   - export FF_SELECTOR
+/u2/utssrc/bin/uti/uts_ff_config:17:#   - use FF_SELECTOR for ff_config.ful
+/u2/utssrc/bin/uti/uts_ff_config:134:#FF_SELECTOR="${TESTTYPE}.${HOSTNAME}"
+/u2/utssrc/bin/uti/uts_ff_config:135:FF_SELECTOR="${TESTTYPE}.${TESTUSER}"
+/u2/utssrc/bin/uti/uts_ff_config:136:export FF_SELECTOR
+/u2/utssrc/bin/uti/uts_ff_config:158:   "Selector:  <${FF_SELECTOR}>" \
+/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_shdyotan/custom/adm/dmnux112.ff_config.ful:32:SUB_FIELD
+        "FF_SELECTOR"                           #
+/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_shdyotan/custom/adm/tprofile:239:export FF_SELECTOR="$TESTTYPE
+.$TESTHOST"
+
+
+
+tprofile.
+
+FF_SELECTOR BFT-ENG show_confg -v 
+
+
+SHOW_FULL -H
+SHOW_FULL -viI
+CHECK_FULL -H
+CHECK_FULL -iI
+
+
+```
