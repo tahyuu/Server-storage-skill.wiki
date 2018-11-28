@@ -169,3 +169,23 @@ CHECK_FULL -iI
 
 
 ```
+## 7，How to config the time zone.<br/>
+
+1, Config /u2/utssrc/ntv/uts_webntv.cfg fintune the nuber<br/>
+
+```
+# time zone
+TZ=MET+6MDT,M3.5.0/02:00:00,M10.5.0/03:00:00
+```
+2, Update the uts server time zone with "yast"<br/>
+
+3, Update "adm/HostName.user_config.ful"<br/>
+
+```
+# define &TIMEZONE          "America/Mexico_City"
+#How to get timezone name bellow is python code.
+import pytz
+for tz in pytz.all_timezones:
+    print tz
+```
+
