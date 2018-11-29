@@ -196,3 +196,39 @@ for tz in pytz.all_timezones:
     print tz
 ```
 
+### How to install uts license
+```
+GDLLX021_utssrc:0:u2/utssrc/adm> ls -la /u2/utssrc/adm/GDLLX021_license.tgz
+-rw-r--r-- 1 utssrc uts 1684 Nov 23 20:37 /u2/utssrc/adm/GDLLX021_license.tgz
+GDLLX021_utssrc:0:u2/utssrc/adm>
+
+The license has been already installed for CANNONBALL_M1 and CANNONBALL_L2 Test Releases.
+It can be installed the following way for other Test Release:
+
+1.	Go to /u2/utssrc/adm folder:
+cd $UTS/adm
+2.	Extract License archive file to the proper Test Release adm folder:
+tar xvf GDLLX021_license.tgz -C /u2/utssrc/family/CANNONBALL/testrel/<TESTREL_NAME, eg. CANNONBALL_M1>/build/adm/
+3.	Check uts.key and .uts.key files are  in the proper folder:
+ls -la /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/uts.key
+ls -la /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/.uts.key
+
+Example:
+GDLLX021_utssrc:0:CANNONBALL_L2/build/adm> cd $UTS/adm
+GDLLX021_utssrc:0:u2/utssrc/adm>
+GDLLX021_utssrc:0:u2/utssrc/adm> ls -la GDLLX021_license.tgz
+-rw-r--r-- 1 utssrc uts 1684 Nov 23 20:37 GDLLX021_license.tgz
+GDLLX021_utssrc:0:u2/utssrc/adm>
+GDLLX021_utssrc:0:u2/utssrc/adm> tar xvf GDLLX021_license.tgz -C /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_
+CANNONBALL_dmnlmwan/ CANNONBALL_dmnwilwu/ CANNONBALL_L2/       CANNONBALL_L3/       CANNONBALL_M1/       CANNONBALL_shdyotan/
+GDLLX021_utssrc:0:u2/utssrc/adm> tar xvf GDLLX021_license.tgz -C /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/
+uts.key
+.uts.key
+GDLLX021_utssrc:0:u2/utssrc/adm>
+GDLLX021_utssrc:0:u2/utssrc/adm> ls -la /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/uts.key
+-rwxr-xr-x 1 utssrc uts 2492 Nov 23 20:26 /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/uts.key
+GDLLX021_utssrc:0:u2/utssrc/adm> ls -la /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/.uts.key
+-rw-r--r-- 1 utssrc uts 72 Nov 23 20:36 /u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_M1/build/adm/.uts.key
+GDLLX021_utssrc:0:u2/utssrc/adm>
+
+```
