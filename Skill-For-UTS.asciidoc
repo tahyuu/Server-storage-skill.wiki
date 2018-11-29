@@ -66,8 +66,14 @@ bash -x uts_send_result -S PASS
 export CREATE_UTSERCONF = FULLCONF
 export UTS_ERP =LOCAL
 ```
+. How to disable the flexflow in tprofile
 
-## 6,SVN_UPDATE_UTS tool usage
+```
+export CREATE_USERCONF=FULLCONF                # ERPDATA | FULLCONF | NO
+export UTS_ERP=NO                       # FLEXFLOW | NO
+
+```
+## 6，SVN_UPDATE_UTS tool usage
 . How to update the PDF file for NTV interface prump show.
 ```
 SVN_UPDATE_UTS --help
