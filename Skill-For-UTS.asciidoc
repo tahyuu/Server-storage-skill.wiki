@@ -169,7 +169,8 @@ CHECK_FULL -iI
 
 
 ```
-## 7，How to config the time zone.<br/>
+
+## 7,How to config the time zone.
 
 1, Config /u2/utssrc/ntv/uts_webntv.cfg fintune the nuber<br/>
 
