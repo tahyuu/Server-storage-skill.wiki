@@ -198,6 +198,14 @@ for tz in pytz.all_timezones:
 
 ### How to install uts license
 ```
+GDLLX021_utssrc:0:testrel/CANNONBALL_L2/custom> uts_config_detector
+
+UTS license parameter detector
+
+Collecting host specific information...
+Enter default network device [ <enter> for eth0 ] :
+
+
 GDLLX021_utssrc:0:u2/utssrc/adm> ls -la /u2/utssrc/adm/GDLLX021_license.tgz
 -rw-r--r-- 1 utssrc uts 1684 Nov 23 20:37 /u2/utssrc/adm/GDLLX021_license.tgz
 GDLLX021_utssrc:0:u2/utssrc/adm>
