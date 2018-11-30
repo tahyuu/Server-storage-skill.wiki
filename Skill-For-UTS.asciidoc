@@ -196,7 +196,7 @@ for tz in pytz.all_timezones:
     print tz
 ```
 
-### How to install uts license
+### 8,How to install uts license
 ```
 GDLLX021_utssrc:0:testrel/CANNONBALL_L2/custom> uts_config_detector
 
