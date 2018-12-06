@@ -49,8 +49,8 @@ git clone --recursive http://shdyotan@sacvl112.sac.flextronics.com:7990/scm/uc/c
 
 
 ## 5, Flexflow in UTS.
-
-. check the flexflow data in ntv.html
+. check if you can get unit info, and send result with E:\WorkSpace\Tools\WSTester.exe 
+. check the flexflow data in ntv.html 
 . in test bay you can check flexflow with below command.
 ```
 MEM-BASH> show_cfg -f dut.cfg  # to check which sn you tested
