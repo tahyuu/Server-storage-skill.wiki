@@ -44,3 +44,14 @@ lsb_release -a
 cat /etc/redhat-release
 uname -r
 ```
+couldn't connect to display "localhost:10.0"
+```
+In fact, there is 99% that error related to /etc/hosts file
+
+X server just unable to resolve localhost and all consequent actions just fails.
+
+Please be sure that you have a record like
+
+127.0.0.1 localhost
+in your /etc/hosts file.
+```
