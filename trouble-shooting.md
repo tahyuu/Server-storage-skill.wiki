@@ -24,3 +24,28 @@ utssrc    63538      1  0 08:14 pts/0    00:00:00 /u2/utssrc/bin/uts/en/uts.d -D
 utssrc    63580  61723  0 08:14 pts/0    00:00:00 grep --color=auto uts.d
 
 ```
+
+### UTS User Can't login
+```
+#F>-- sprofile ---------------------------
+#F> ERROR:
+#F> Login cannot be continue 4!
+#F>--------------------------------------
+
+#I>--------------------------------------------
+#I> Press<RETURN> to continue
+#I>--------------------------------------------
+```
+```
+$UTS/adm/uts.cfg is wrong. You have duplicate entries: 51,52,53
+
+TP050|  dmnux112  dcnbmb23_03  050  1000002  17   x   pty
+TP051|  dmnux112  dcnbmb24_01  051  1000002  18   x   pty
+TP052|  dmnux112  dcnbmb24_02  052  1000002  19   x   pty
+TP053|  dmnux112  dcnbmb24_03  053  1000002  20   x   pty
+TP051|  dmnux112  dhskdpb01_01 051  1000002  21   x   pty
+TP052|  dmnux112  dhskfcb01_01 052  1000002  22   x   pty
+TP053|  dmnux112  dhsksub01_01 053  1000002  23   x   pty
+TP054|  dmnux112  dhsksft01_01 054  1000002  24   x   pty
+
+```
