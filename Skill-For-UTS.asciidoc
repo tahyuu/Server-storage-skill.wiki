@@ -98,6 +98,47 @@ SRC-Rel: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L2/custom/data/intv
 #I> Should this update be performed [y/n] ? y
 
 ```
+```
+GDLLX021_utssrc:1:family/CANNONBALL/testrel> cd /srv/www/html/ntv/icmd_files/CANNONBALL/CANNONBALL_L2/
+GDLLX021_utssrc:0:icmd_files/CANNONBALL/CANNONBALL_L2> ls -la
+total 4256
+drwxr-xr-x 2 wwwrun www     4096 Apr  2 00:41 .
+drwxr-xr-x 3 wwwrun www     4096 Nov 27 08:29 ..
+-rw-r--r-- 1 root   root 1325651 Mar 16  2018 BFT-IP.test_start.pdf
+-rw-r--r-- 1 wwwrun www  2781370 Oct 24  2017 BFT-MB.test_start.pdf
+-rw-r--r-- 1 wwwrun www        1 Nov  6  2017 .dummy
+-rw-r--r-- 1 root   root   19431 Apr  2 00:40 LED_Check.pdf
+-rw-r--r-- 1 root   root   38091 Jun 29  2018 nmi0.pdf
+-rw-r--r-- 1 root   root   38091 Jun 29  2018 nmi.pdf
+-rw-r--r-- 1 wwwrun www    18741 Jan 14  2018 power_2time.pdf
+-rw-r--r-- 1 wwwrun www    17215 Nov  6  2017 Power.pdf
+-rw-r--r-- 1 wwwrun www    17038 Nov  6  2017 Reset.pdf
+-rw-r--r-- 1 wwwrun www    15000 Oct 31  2017 test_net_switch_1off_2on.pdf
+-rw-r--r-- 1 wwwrun www    15000 Oct 31  2017 test_net_switch_1on_2off.pdf
+-rw-r--r-- 1 wwwrun www    16384 Oct 31  2017 usb_port_check.pdf
+-rw-r--r-- 1 root   root   19028 Apr  2 00:41 USB_Test.pdf
+
+Fixed on the GDLLX021server: (you should see now the pdf file for the LED check)
+[root@GDLLX021:/srv/www/html/ntv/icmd_files/CANNONBALL/CANNONBALL_L2 ] # chown wwwrun.www *
+[root@GDLLX021:/srv/www/html/ntv/icmd_files/CANNONBALL/CANNONBALL_L2 ] # ls -la
+total 4256
+drwxr-xr-x 2 wwwrun www    4096 Apr  2 00:41 .
+drwxr-xr-x 3 wwwrun www    4096 Nov 27 08:29 ..
+-rw-r--r-- 1 wwwrun www 1325651 Mar 16  2018 BFT-IP.test_start.pdf
+-rw-r--r-- 1 wwwrun www 2781370 Oct 24  2017 BFT-MB.test_start.pdf
+-rw-r--r-- 1 wwwrun www       1 Nov  6  2017 .dummy
+-rw-r--r-- 1 wwwrun www   19431 Apr  2 00:40 LED_Check.pdf
+-rw-r--r-- 1 wwwrun www   38091 Jun 29  2018 nmi0.pdf
+-rw-r--r-- 1 wwwrun www   38091 Jun 29  2018 nmi.pdf
+-rw-r--r-- 1 wwwrun www   18741 Jan 14  2018 power_2time.pdf
+-rw-r--r-- 1 wwwrun www   17215 Nov  6  2017 Power.pdf
+-rw-r--r-- 1 wwwrun www   17038 Nov  6  2017 Reset.pdf
+-rw-r--r-- 1 wwwrun www   15000 Oct 31  2017 test_net_switch_1off_2on.pdf
+-rw-r--r-- 1 wwwrun www   15000 Oct 31  2017 test_net_switch_1on_2off.pdf
+-rw-r--r-- 1 wwwrun www   16384 Oct 31  2017 usb_port_check.pdf
+-rw-r--r-- 1 wwwrun www   19028 Apr  2 00:41 USB_Test.pdf
+
+```
 . How to sys the uts files between different release
 .. sys configed in $UTS/adm/UPDDATE.ful
 .. use below command to sys folders
