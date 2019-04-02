@@ -79,6 +79,25 @@ export UTS_ERP=NO                       # FLEXFLOW | NO
 SVN_UPDATE_UTS --help
 SVN_UPDATE_UTS -f xxxxx.pdf -W
 ```
+```
+dmnux112_utssrc:0:data/intv/msg> SVN_UPDATE_UTS -f USB_Test.pdf -W
+svn: E155007: '/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L2/custom/data/intv/msg' is not a working copy
+
+#W>-----------------------------------------------------------------------------
+#W> File USB_Test.pdf does not contain "locked by" section!!!
+#W>-----------------------------------------------------------------------------
+#W> WARNING:
+#W>-----------------------------------------------------------------------------
+svn: warning: W155007: '/uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L2/custom/data/intv/msg/USB_Test.pdf' is not a working copy
+
+#I>-----------------------------------------------------------------------------
+#I> Updating Map
+#I>-----------------------------------------------------------------------------
+SRC-Rel: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L2/custom/data/intv/msg@dmnux112
+
+#I> Should this update be performed [y/n] ? y
+
+```
 . How to sys the uts files between different release
 .. sys configed in $UTS/adm/UPDDATE.ful
 .. use below command to sys folders
