@@ -1,3 +1,18 @@
+### Time set in linux BIOS BMC All 3 places are covered: BIOS, BMC and Linux.
+```date -u '+%Y-%m-%d %H:%M:%S%z' -s '2019-03-05 11:01:42+0000'```
+command sets a temporary datetime for Linux.
+
+```hwclock –systohc```
+synchronizes the Linux time to the BIOS (RTC).
+
+hwclock is a utility for accessing the hardware clock, also referred to as the Real Time Clock (RTC). The hardware clock is independent of the operating system you use and works even when the machine is shut down. This utility is used for displaying the time from the hardware clock. hwclock also contains facilities for compensating for systematic drift in the hardware clock.
+
+Either you can set the hardware clock to the current system time by using this command:
+
+```hwclock --systohc```
+
+```ipmitool sel time set now```  #synchronizes the Linux time to the BMC.
+
 ### 2>&1
 ```
 我们在Linux下经常会碰到nohup command>/dev/null 2>&1 &这样形式的命令。首先我们把这条命令大概分解下首先就是一个nohup表示当前用户和系统的回话下的进城忽略响应HUP消息。&是把该命令以后台的job的形式运行。那么就剩下command>/dev/null 2>&1,command>/dev/null较好理解，/dev/null表示一个空设备，就是说吧command的执行结果重定向到空设备中，说白了就是不显示任何信息。那么2>&1又是什么含义?
