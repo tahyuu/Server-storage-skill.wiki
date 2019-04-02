@@ -98,6 +98,7 @@ SRC-Rel: /uts/u2/utssrc/family/CANNONBALL/testrel/CANNONBALL_L2/custom/data/intv
 #I> Should this update be performed [y/n] ? y
 
 ```
+Change the ower from root:root to wwwrun:www
 ```
 GDLLX021_utssrc:1:family/CANNONBALL/testrel> cd /srv/www/html/ntv/icmd_files/CANNONBALL/CANNONBALL_L2/
 GDLLX021_utssrc:0:icmd_files/CANNONBALL/CANNONBALL_L2> ls -la
