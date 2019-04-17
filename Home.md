@@ -20,6 +20,7 @@ your.name
 yong.email@xxx.com
 you description
 ``` 
+. 5, login to the bitbuket, in url you will see the username and password http://xxxxxx@sacvl112.sac.xxxxxxxx.com:7990/scm/uc/lotus.git. you can config it to the .git/config
 5, it will download the program from http://git@sacvl112.sac.flextronics.com:7990/scm/ugr/generic-server.git. all the step are automatically
 ### How to get uts core
 ```
