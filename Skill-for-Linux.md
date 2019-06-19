@@ -77,3 +77,10 @@ Please be sure that you have a record like
 127.0.0.1 localhost
 in your /etc/hosts file.
 ```
+
+make the root can be login from remote
+```
+sudo vi /etc/ssh/sshd_config
+#change to 'PermitRootLogin yes'
+sudo service ssh restart
+```
