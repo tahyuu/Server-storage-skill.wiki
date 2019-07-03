@@ -84,3 +84,19 @@ sudo vi /etc/ssh/sshd_config
 #change to 'PermitRootLogin yes'
 sudo service ssh restart
 ```
+
+install centos mini. can't connect to network. do below step.
+```
+#修改配置文件
+vi /etc/sysconfig/network-scripts/ifcfg-eth0
+
+#找到选项ONBOOT
+ONBOOT=YES|NO
+#将ONBOOT设置为YES
+ONBOOT=YES
+
+#重启
+reboot
+
+yum install -y openssh git net-tools
+```
