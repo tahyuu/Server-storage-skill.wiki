@@ -49,3 +49,30 @@ TP053|  dmnux112  dhsksub01_01 053  1000002  23   x   pty
 TP054|  dmnux112  dhsksft01_01 054  1000002  24   x   pty
 
 ```
+
+### when do mprime_tst show error as below. we need disable the ERROR global event
+```
+#F>-----------------------------------------------------------------------------
+#F> [Tu 16.07.2019 13:42:36]
+#F>-----------------------------------------------------------------------------
+#F> E R R O R    2 7 2      EVENT (ERROR MESSAGE) IDENTIFIED
+#F>
+#F> Appl-file....: cpu/mprime_tst.dia
+#F> Event........: [Error]
+#F> Event-file...: /u2/utssrc/family/LOTUS/testrel/LOTUS_D1/build/dia/inc/error.inc, line 18, ID ERROR
+#F> Input........: [ROOT> ]
+#F> Input-file...: /u2/utssrc/family/LOTUS/testrel/LOTUS_D1/build/dia/lib/config.lib, line 369
+#F>
+#F> Info:
+#F> Global unknown error event!
+#F>--------------------------------------------------------------- AH ----------
+
+```
+```
+to disable:
+    event -d ERROR
+
+to enable:
+    event -e ERROR
+
+```
