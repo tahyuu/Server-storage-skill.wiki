@@ -69,10 +69,16 @@ TP054|  dmnux112  dhsksft01_01 054  1000002  24   x   pty
 
 ```
 ```
-to disable:
-    event -d ERROR
+dmnux112_utssrc:0:testrel/LOTUS_D1/custom> diff dia/lib/config.lib ../generic/dia/lib/config.lib
+365,367d364
+<     event -d FAIL
+<     event -d ERROR
+<
+397a395,396
+>     event -d FAIL
+>
+402d400
+<     event -e ERROR
 
-to enable:
-    event -e ERROR
 
 ```
