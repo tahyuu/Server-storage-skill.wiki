@@ -54,7 +54,7 @@ git clone --recursive http://shdyotan@sacvl112.sac.flextronics.com:7990/scm/uc/c
 . in test bay you can check flexflow with below command.
 ```
 MEM-BASH> show_cfg -f dut.cfg  # to check which sn you tested
-MEM-BASH> FF-getData -s <SN>  # to excuted the SN.
+MEM-BASH> FF_getData -s <SN>  # to excuted the SN.
 MEM-BASH> 
 ```
 . How to debug uts_send_result
@@ -71,6 +71,21 @@ export UTS_ERP =LOCAL
 ```
 export CREATE_USERCONF=FULLCONF                # ERPDATA | FULLCONF | NO
 export UTS_ERP=NO                       # FLEXFLOW | NO
+
+```
+. troubleshoot in flexflow debug
+
+```
+#F>-- /u2/utssrc/family/LOTUS/testrel/LOTUS_D1/build/bin/uti/FF_getData --------
+#F> [We 17.07.2019 12:45:37]
+#F>-----------------------------------------------------------------------------
+#F> ERROR:
+#F> FF_GetUnitInfo ERROR. Returncode: <9999>
+#F> 500 Internal Server Error; Server did not recognize the value of HTTP Header SOAPAction: http://www.flextronics.com/FFTester20/GetUnitInfo.; Current Service is: http://172.30.30.209/AJXFFTester/FFTester20.asmx
+
+update the ff_config.ful as below.
+FF_uri_1|http:/www.flextronics.com/FFTester20
+
 
 ```
 ## 6，SVN_UPDATE_UTS tool usage
