@@ -316,3 +316,57 @@ GDLLX021_utssrc:0:u2/utssrc/adm> ls -la /u2/utssrc/family/CANNONBALL/testrel/CAN
 GDLLX021_utssrc:0:u2/utssrc/adm>
 
 ```
+Connect PDU Fail
+```
+W>-----------------------------------------------------------------------------
+#W> WARNING:                                                                    
+#W> Global PoH conuter uts_poh was not initialized!                             
+#W> Please inform your test developer                                           
+#W>-----------------------------------------------------------------------------
+Timeout: No Response from 192.168.0.23
+
+#F>-----------------------------------------------------------------------------
+#F> [We 17.07.2019 11:35:09]                                                    
+#F>-----------------------------------------------------------------------------
+#F> ERROR:                                                                      
+#F> Execution of pwsw_cmd_snmp_r5.1.9 failed                                    
+#F> Error while switching PDU 192.168.0.23 to  0                                
+#F>-----------------------------------------------------------------------------
+0
+
+#F>-----------------------------------------------------------------------------
+#F> [We 17.07.2019 11:35:09]
+#F>-----------------------------------------------------------------------------
+#F> E R R O R  3 9 0        SYSTEM COMMAND ERROR
+#F> 
+#F> System command: power_switch -s off
+#F> Exit status   : 1 / 0x1
+#F>--------------------------------------------------------------- AS ----------
+
+```
+How to slove PDU Connect timeout
+```
+Change in /u2/utssrc/bin/sh/pwsw_cmd_snmp_r5.1.9
+From:
+GET_CMD="snmpget -v 2c -O qv -c private"
+SET_CMD="snmpset -v 2c -c private"
+
+To:
+GET_CMD="snmpget -r 3 -t 60 -v 2c -O qv -c private"
+SET_CMD="snmpset -r 3 -t 60 -v 2c -c private"
+
+The SNMP commands support a retry and timeout feature:
+General communication options
+  -r RETRIES        set the number of retries
+  -t TIMEOUT        set the request timeout (in seconds)
+
+With this change the message will be sent out 1 + 3 times with a 60 second timeout between the tries.
+
+
++ please check the infrastructure network that there is no device connected to it with duplicate IP addresses.
+
+
+Our UTS is not on the shopfloor but inside the IT room, it is a bit different than other configurations like the one in Zhuhai, they have their server on the shopfloor.
+Same setup like in Milpitas, Zala … that should not be an issue.
+
+```
