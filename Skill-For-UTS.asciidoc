@@ -370,3 +370,60 @@ Our UTS is not on the shopfloor but inside the IT room, it is a bit different th
 Same setup like in Milpitas, Zala … that should not be an issue.
 
 ```
+
+How to debug the program
+```
+sh -x uts_chk_
+
+copy iperf_rule from 
+
+
+iperf_net_test.log
+
+change ./sh_net_stat
+
+sh -x sh_net_stat
+
+
+"set -x" in filee so that we can see waht excute while program excute
+```
+How to config the ethernet test 
+```
+Network test basic setup:
+-	the goal is always to cover all ports in one shoot … means if we have 10 ports then to create 5 loopbacks
+o	in some rare cases this is not possible, will cover this later
+-	in fullconf you need to add the &CNT_NIC flag, if you have 2 ports on the device then you can either list it twice “&CNT_NIC &CNT_NIC” or use * operator “&CNT_NIC*2”
+o	to which component you specify the CNT_NIC flag depends on BOM
+o	the best and recommended is if you specify these flags to the components where they belong
+for example:
+if the motherboard has 2 NIC ports then &CNT_NIC*2 +
+if the NIC card has 4 NIC ports then &CNT_NIC*4 at the NIC card level
+	there are cases when the NIC card is a GOLD part only used for testing and the BOM/Flexflow doesn’t specifies it  then you have no choice you need to add it to a higher level for example to the system SN if it is a fixed configuration …
+o	IMPORTANT: the nic_cnt gparm is used in the iperf test to check, if all possible pairs were found, the test will fail it is not specified correctly or not enough pairs were created automatically
+for example: if nic_cnt gparm is 10 then 5 pairs are expected
+Note: nic_cnt gparm is generated automatically from the &CNT_NIC flag
+
+In most cases this is all what needs to be configured for the network test.
+
+```
+```
+Special case: Some ports cannot be used for pairing (e.g. there is no physical port) or there are odd number of ports.
+
+In this case the scripts need to be modified to meet the requirements.
+-	data/pkg/_common/get_network_pairs
+### collect eth info
+ifaces="$(get_all_ifaces)"
+The ifaces list needs to be modified  not wanted interfaces needs to be removed from this list.
+If you have a fixed setup, you can “hardcode” which interfaces need to be excluded. (Not nice, but it’s a quick fix.)
+Or you extend the script to exclude interfaces by name (not recommended) or by PCI bus.
+
+-	data/pkg/net_iperf/make-1.1/run_net_test
+IFS=$'\n' pairs=($(./get_net_pairs))
+Update the get_network_pairs calls, if you added new option to the tool.
+
+To ignore interfaces by name like eth0 can cause trouble, if you have multiple network cards in the system. Card – eth device order can change.
+It is better to use the PCI bus, PCI ID or slot information, see data/pkg/_common/network.lib for implemented functions.
+
+If you have odd number of ports, then 2 network tests need to be executed, the leftover port can be tested in the second execution
+
+```
