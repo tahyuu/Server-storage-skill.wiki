@@ -427,3 +427,23 @@ It is better to use the PCI bus, PCI ID or slot information, see data/pkg/_commo
 If you have odd number of ports, then 2 network tests need to be executed, the leftover port can be tested in the second execution
 
 ```
+
+How to use $ % ``
+```
+    #my %bmc_mac_str="&UNKNOWN"
+    #system "gparm bmc_mac_xstr=`gparm bmc_mac| sed 's/:/ 0x/g' |sed 's/^/0x/g'`"
+    #system "gparm bmc_mac_xstr=`gparm bmc_mac| sed 's/:/ 0x/g'`"
+    #system "gparm bmc_mac_xstr=`gparm bmc_mac|sed 's/:/\ 0x/g'`"
+    #system "gparm bmc_mac_xstr=`gparm bmc_mac|sed 's/:/ 0x/g'`"
+    #system gparm bmc_mac_xstr="$(gparm bmc_mac)"
+    #call print_i("'BMC MAC Address with 0x is:$bmc_mac_xstr'")
+    my %mac_1="&UNKNOWN"
+    my %mac_2="&UNKNOWN"
+    my %mac_3="&UNKNOWN"
+    my %mac_4="&UNKNOWN"
+    my %mac_5="&UNKNOWN"
+    my %mac_6="&UNKNOWN"
+    eval "%mac" "([0-9a-f]+):([0-9a-f]+):([0-9a-f]+):([0-9a-f]+):([0-9a-f]+):([0-9a-f]+)" as %mac_1 %mac_2      %mac_3 %mac_4 %mac_5 %mac_6
+    call print_i("'BMC MAC Address with 0x is:0x%mac_1 0x%mac_2 0x%mac_3 0x%mac_4 0x%mac_5 0x%mac_6'")
+
+```
