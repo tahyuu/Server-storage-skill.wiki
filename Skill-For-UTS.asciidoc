@@ -447,3 +447,14 @@ How to use $ % ``
     call print_i("'BMC MAC Address with 0x is:0x%mac_1 0x%mac_2 0x%mac_3 0x%mac_4 0x%mac_5 0x%mac_6'")
 
 ```
+
+
+```
+Test start normally but NTV not update status as test in progress, it should be change to white background not in yellow also when finished it send pass/fail status but not update NTV status it´s shown as gcnbmb22_03 that already finished but NTV shown as generating test flow
+
+There was a typo in $UTS/adm/uts.cfg  for one slot the shared memory address was used twice. That’s why NTV is not showing the proper state of the tests.
+
+Restarting the uts_daemon didn’t helped this time ,Need Wait until the running tests are finishing and restart the UTS server (a simple reboot is needed)?
+
+
+```
