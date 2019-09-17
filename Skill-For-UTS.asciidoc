@@ -459,7 +459,7 @@ Restarting the uts_daemon didn’t helped this time ,Need Wait until the running
 
 ```
 
-How to extand space in U_T_S System
+## 5,How to extand space in U_T_S System
 
 ```
 [root@utsdev:~ ] # pvs
