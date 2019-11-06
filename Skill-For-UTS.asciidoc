@@ -154,6 +154,9 @@ drwxr-xr-x 3 wwwrun www    4096 Nov 27 08:29 ..
 -rw-r--r-- 1 wwwrun www   16384 Oct 31  2017 usb_port_check.pdf
 -rw-r--r-- 1 wwwrun www   19028 Apr  2 00:41 USB_Test.pdf
 
+
+
+或者直接copy pdf file 到/srv/www/htdocs/ntv/icmd_files
 ```
 . How to sys the uts files between different release
 .. sys configed in $UTS/adm/UPDDATE.ful
