@@ -37,6 +37,7 @@ utssrc    63580  61723  0 08:14 pts/0    00:00:00 grep --color=auto uts.d
 #I>--------------------------------------------
 ```
 ```
+不能有空白行
 $UTS/adm/uts.cfg is wrong. You have duplicate entries: 51,52,53
 
 TP050|  dmnux112  dcnbmb23_03  050  1000002  17   x   pty
