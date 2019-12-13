@@ -706,3 +706,7 @@ tmpfs                    492M     0  492M   0% /sys/fs/cgroup
 /dev/mapper/system-uts   154G  135M  152G   1% /uts
 
 ```
+How to kill on slot when the slot have error while running.
+```
+ps -ef|grep gcnbmb02_01|grep -v grep|cut -c 9-15|xargs kill -9
+```
