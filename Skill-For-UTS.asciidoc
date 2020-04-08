@@ -710,3 +710,128 @@ How to kill on slot when the slot have error while running.
 ```
 ps -ef|grep gcnbmb02_01|grep -v grep|cut -c 9-15|xargs kill -9
 ```
+
+### PDU setting
+
+```
+I usually use the switch_pdu_ports command instead of uts_power or power_switch:
+
+MEN-BASH> switch_pdu_ports -s off
+MEN-BASH> switch_pdu_ports -q
+#I> STATUS PORT1: OFF
+
+MEN-BASH> switch_pdu_ports -s on 
+
+#I>-- switch_pdu_ports ---------------------------------------------------------
+#I> Last powercycle [0] at <08.04.2020 07:27:15 (W)>  - <13> sec. ago.          
+#I>      powercycle [ 1] at <08.04.2020 07:27:45 (W)>                           
+#I> Change from OFF -> ON. Wait <17> seconds.                                   
+#I>-----------------------------------------------------------------------------
+MEN-BASH> switch_pdu_ports -q
+#I> STATUS PORT1: ON
+
+But uts_power worked as well:
+
+MEN-BASH> uts_power -off
+
+#I>-----------------------------------------------------------------------------
+#I> Power on/off Teststand <dbdusft01_01>                                       
+#I>-----------------------------------------------------------------------------
+
+#I>-----------------------------------------------------------------------------
+#I> Power off all Outlets on Teststand <dbdusft01_01>                           
+#I>-----------------------------------------------------------------------------
+MEN-BASH> switch_pdu_ports -q
+#I> STATUS PORT1: OFF
+
+MEN-BASH> uts_power -on 
+
+#I>-----------------------------------------------------------------------------
+#I> Power on/off Teststand <dbdusft01_01>                                       
+#I>-----------------------------------------------------------------------------
+
+#I>-----------------------------------------------------------------------------
+#I> Power on all Outlets on Teststand <dbdusft01_01>                            
+#I>-----------------------------------------------------------------------------
+
+#I>-- switch_pdu_ports ---------------------------------------------------------
+#I> Last powercycle [0 0 0 0] at <08.04.2020 07:28:56 (W)>  - <10> sec. ago.    
+#I>      powercycle [ 1 1 1 1] at <08.04.2020 07:29:26 (W)>                     
+#I> Change from OFF -> ON. Wait <20> seconds.                                   
+#I>-----------------------------------------------------------------------------
+MEN-BASH> switch_pdu_ports -q
+#I> STATUS PORT1: ON
+
+
+And here are the steps what I done, to make it work:
+
+SNMPv3 was disabled, we have support for SNMPv1 and SNMPv2 protocol: (SNMPv3 support will be added in future)
+snmpv3 -S disable
+
+SNMPv1 was disabled by default on your APC PDU, so I enabled it and set
+•	community 1 to public + read
+•	community 2 to private + write
+These are our default setting and was the default on the PDUs as well in the past.
+Before the change:
+apc>snmp
+E000: Success
+  SNMPv1:     enabled
+
+Access Control Summary:
+  Access Control #: 1
+  Community:        
+  Access Type:             disabled
+  Address:          0.0.0.0
+
+  Access Control #: 2
+  Community:        
+  Access Type:             disabled
+  Address:          0.0.0.0
+
+  Access Control #: 3
+  Community:        
+  Access Type:             disabled
+  Address:          0.0.0.0
+
+  Access Control #: 4
+  Community:        
+  Access Type:             disabled
+  Address:          0.0.0.0
+
+Commands:
+snmp -c1 public
+snmp -a1 read
+snmp -c2 private
+snmp -a2 write
+
+After:
+apc>snmp
+E000: Success
+  SNMPv1:     enabled
+
+Access Control Summary:
+  Access Control #: 1
+  Community:        public
+  Access Type:             read
+  Address:          0.0.0.0
+
+  Access Control #: 2
+  Community:        private
+  Access Type:             write
+  Address:          0.0.0.0
+
+  Access Control #: 3
+  Community:        
+  Access Type:             disabled
+  Address:          0.0.0.0
+
+  Access Control #: 4
+  Community:        
+  Access Type:             disabled
+  Address:          0.0.0.0
+
++ a reboot and PDU works with UTS.
+
+Note: the 8 port PDU had already these settings.
+
+```
