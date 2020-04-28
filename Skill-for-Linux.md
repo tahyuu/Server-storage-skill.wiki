@@ -98,5 +98,7 @@ ONBOOT=YES
 #重启
 reboot
 
+#如果还不行，在虚拟机中的设置中disable以前的网络，增加新的网络，选择->桥接网卡模式->桥接到可以上网的网卡，并在/etc/sysconfig/network-scripts/中增加相应的配置文件。重启网络
+
 yum install -y openssh git net-tools
 ```
