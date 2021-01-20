@@ -102,3 +102,11 @@ reboot
 
 yum install -y openssh git net-tools
 ```
+
+
+## CentOS, 安装依赖包
+```
+yum install yum-utils
+repoquery -R --resolve --recursive tpm2-tools | xargs -r yumdownloader
+yun install * --skip-broken --setopt=protected_multilib=false
+```
