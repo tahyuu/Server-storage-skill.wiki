@@ -250,3 +250,37 @@ fail:
 
 ```
 
+Samba Install Config
+```
+useradd -c "shdyotan" shdyotan
+passwd shdyotan  #flex@1234
+smbpasswd -a shdyotan #flex@1234
+
+cd /etc/samba/
+mkdir -p /data/samba/FTS_share_folder
+chmod -R 777 /data/samba/FTS_share_folder
+cp smb.conf smb.conf_bak
+vi smb.conf
+
+[FTS_share_folder]
+        comment = Printer Drivers
+        path = /data/samba/FTS_share_folder
+        write list = root,shdyotan
+        browseable = yes
+        writeable = yes
+        read only = No
+        inherit acls = Yes
+        #create mask = 0664
+        #directory mask = 0775
+
+
+
+systemctl stop firewalld
+systemctl disable firewalld
+
+
+systemctl start smb
+systemctl enable smb
+	
+setenforce 0
+```
