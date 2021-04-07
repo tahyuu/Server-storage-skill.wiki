@@ -156,7 +156,7 @@ drwxr-xr-x 3 wwwrun www    4096 Nov 27 08:29 ..
 
 
 
-或者直接copy pdf file 到/srv/www/htdocs/ntv/icmd_files
+或者直接copy pdf file 到/srv/www/htdocs/ntv/icmd_files/
 ```
 . How to sys the uts files between different release
 .. sys configed in $UTS/adm/UPDDATE.ful
